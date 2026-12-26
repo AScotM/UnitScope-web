@@ -1,0 +1,29 @@
+[Unit]
+Description=UnitScope Web read-only systemd inventory collector
+After=local-fs.target
+ConditionPathIsDirectory=/var/lib/unitscope-web
+
+[Service]
+Type=oneshot
+User=root
+Group=apache
+UMask=0027
+ExecStart=/usr/bin/python3 /usr/local/lib/unitscope-web/collector/collect.py
+TimeoutStartSec=12s
+Nice=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/unitscope-web
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native

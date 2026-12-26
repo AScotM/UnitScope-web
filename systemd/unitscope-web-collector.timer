@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh the UnitScope Web inventory
+
+[Timer]
+OnBootSec=10s
+OnUnitInactiveSec=20s
+AccuracySec=1s
+Unit=unitscope-web-collector.service
+
+[Install]
+WantedBy=timers.target
